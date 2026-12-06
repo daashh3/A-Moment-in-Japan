@@ -1,0 +1,120 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #9d86a8;
+  color: #fff7ee;
+  --line: #e7c1a391;
+  --accent: #f6c8db;
+}
+* { box-sizing: border-box; }
+body { margin: 0; overflow: hidden; }
+button, select {
+  font: inherit; color: inherit; border: 1px solid #cfb7e27a; border-radius: 7px;
+  background: #423551; padding: 7px 11px; cursor: pointer;
+}
+button:hover { background: #765371; }
+button:focus-visible { outline: 2px solid #ffe0c2; outline-offset: 2px; }
+#exhibition, .viewport { position: relative; width: 100vw; height: 100dvh; overflow: hidden; }
+#experience { position: absolute; inset: 0; }
+canvas { display: block; touch-action: none; }
+#topbar, #story {
+  position: absolute; z-index: 2; border: 1px solid var(--line); border-radius: 12px;
+  background: linear-gradient(120deg, #372c3bee, #45374aee 70%, #302a3cee);
+  box-shadow: inset 0 0 0 3px #ffdbde14, 0 6px 20px #36244025;
+}
+#topbar { top: max(12px, env(safe-area-inset-top)); right: 14px; max-width: calc(100% - 28px); padding: 7px; }
+.brand { display: none; }
+#topbar nav, #stage-controls { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; font-size: clamp(10px, 1.4vw, 13px); }
+button[aria-pressed="true"] { background: #754d68; border-color: #f2bacd; }
+#stage-controls { position: absolute; z-index: 1; top: max(64px, calc(env(safe-area-inset-top) + 56px)); right: 16px; }
+#stage-controls button { background: #3c304edb; }
+#story { bottom: max(14px, env(safe-area-inset-bottom)); left: clamp(12px, 4vw, 44px); padding: 11px 14px 13px; width: min(545px, calc(100% - clamp(24px, 8vw, 88px))); }
+#exhibit-label { margin: 0 0 2px; color: var(--accent); text-transform: uppercase; letter-spacing: .095em; font-size: 10px; }
+#exhibit-title { margin: 0; font: 400 clamp(20px, 3vw, 34px)/1.06 Georgia, serif; }
+#exhibit-description { margin: 5px 0 9px; color: #fff1ed; font-size: clamp(12px, 1.6vw, 15px); line-height: 1.4; }
+#exhibit-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+#exhibit-actions button { font-size: clamp(11px, 1.55vw, 14px); }
+#exhibit-actions button:first-child { background: #754d68; border-color: #f5b5cddb; }
+#exhibit-actions button:first-child:hover { background: #875e7d; }
+#exhibit-credit { margin: 9px 0 0; color: #efd7e6; font-size: 11px; line-height: 1.4; }
+#exhibit-credit a { color: inherit; text-underline-offset: 2px; }
+#exhibit-credit a:hover { color: #fff7ee; }
+#exhibit-credit a:focus-visible { outline: 2px solid #ffe0c2; outline-offset: 3px; border-radius: 2px; }
+#passport-stamps { position: absolute; right: 14px; top: 10px; color: #efd7e6; font-size: 10px; }
+#dev { position: fixed; z-index: 3; left: 20px; top: 20px; width: 248px; padding: 18px; border: 1px solid var(--line); border-radius: 9px; background: #382d49f3; }
+#dev label, #dev output { display: block; margin-top: 12px; }
+#dev button { margin-top: 12px; }
+#fallback { position: fixed; z-index: 4; inset: 35% 15% auto; padding: 24px; border-radius: 8px; background: #382d49; line-height: 1.6; }
+[hidden] { display: none !important; }
+
+body[data-screen^="menu"] { background: #22182a; }
+body[data-screen^="menu"] .viewport::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, #23192720 0%, #23192710 30%, #211725ad 54%, #211725f7 82%),
+    linear-gradient(0deg, #211725b0, transparent 33%);
+}
+body[data-screen^="menu"] #topbar {
+  top: max(22px, env(safe-area-inset-top)); right: clamp(20px, 6vw, 96px);
+  padding: 0; border: 0; background: none; box-shadow: none;
+}
+body[data-screen^="menu"] #topbar button:not(#music),
+body[data-screen^="menu"] #stage-controls { display: none; }
+body[data-screen^="menu"] #music {
+  min-height: 36px; padding-inline: 13px; border-color: #ecd3ba68; background: #29202de0;
+}
+body[data-screen^="menu"] #story {
+  top: 52%; right: clamp(26px, 6vw, 96px); bottom: auto; left: auto;
+  width: min(40vw, 520px); max-height: calc(100dvh - 116px); overflow: auto;
+  transform: translateY(-50%); padding: 5px 5px 5px 6px; border: 0;
+  border-radius: 0; background: none; box-shadow: none;
+}
+body[data-screen^="menu"] #exhibit-label {
+  display: flex; align-items: center; gap: 12px; margin: 0 0 21px;
+  color: #f1c2a3; font-size: 11px; font-weight: 650; letter-spacing: .18em;
+}
+body[data-screen^="menu"] #exhibit-label::before {
+  content: ""; width: 26px; height: 1px; background: currentColor;
+}
+body[data-screen^="menu"] #exhibit-title {
+  max-width: 9ch; color: #fff1e4; font-size: clamp(48px, 7.2vw, 100px);
+  letter-spacing: -.055em; line-height: .94;
+}
+body[data-screen^="menu"] #exhibit-title:focus { outline: none; }
+body[data-screen="menu-details"] #exhibit-title { max-width: none; font-size: clamp(38px, 5.4vw, 70px); }
+body[data-screen^="menu"] #exhibit-description {
+  max-width: 37ch; margin: 24px 0 26px; color: #f3e1db; font-size: clamp(14px, 1.5vw, 17px);
+  line-height: 1.65;
+}
+body[data-screen^="menu"] #exhibit-actions { gap: 9px; }
+body[data-screen^="menu"] #exhibit-actions button {
+  min-height: 47px; padding: 10px 17px; font-size: 14px; font-weight: 650;
+  border-color: #eabda66e; background: #2d2232;
+}
+body[data-screen^="menu"] #exhibit-actions button:hover { background: #48344a; }
+body[data-screen^="menu"] #exhibit-actions button:first-child {
+  min-width: 139px; color: #321e2b; border-color: #ffdbc0; background: #f5c7aa;
+}
+body[data-screen^="menu"] #exhibit-actions button:first-child:hover { background: #ffe0ca; }
+body[data-screen^="menu"] #exhibit-credit {
+  width: fit-content; margin-top: 27px; padding-top: 12px;
+  border-top: 1px solid #eabda64c; color: #e9d2d9; font-size: 12px;
+}
+@media (max-width: 740px) {
+  body[data-screen^="menu"] .viewport::after {
+    background: linear-gradient(0deg, #211725 8%, #211725ed 28%, #21172587 49%, #2117251a 72%);
+  }
+  body[data-screen^="menu"] #story {
+    top: auto; right: max(20px, env(safe-area-inset-right)); bottom: max(22px, env(safe-area-inset-bottom));
+    left: max(20px, env(safe-area-inset-left)); width: auto; max-height: calc(100dvh - 80px);
+    padding: 5px; transform: none;
+  }
+  body[data-screen^="menu"] #exhibit-title { max-width: 15ch; font-size: clamp(42px, 9vw, 64px); }
+  body[data-screen^="menu"] #exhibit-label { margin-bottom: 11px; }
+  body[data-screen^="menu"] #exhibit-description { margin-block: 13px 17px; }
+  body[data-screen^="menu"] #exhibit-credit { margin-top: 16px; padding-top: 8px; }
+}
+@media (max-width: 640px) {
+  #topbar, #stage-controls { right: 11px; }
+  #story { padding: 10px 12px; }
+  button { padding: 6px 9px; }
+}
